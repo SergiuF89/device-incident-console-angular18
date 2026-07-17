@@ -1,0 +1,27 @@
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" routerLink="/dashboard">
+      <span class="brand__mark">V</span>
+      <span><strong>Device Health</strong><small>Incident Console</small></span>
+    </a>
+    <nav>
+      <a routerLink="/dashboard" routerLinkActive="active"><span>⌂</span>Dashboard</a>
+      <a routerLink="/incidents" routerLinkActive="active"><span>⚠</span>Incidents</a>
+      <a routerLink="/devices" routerLinkActive="active"><span>▦</span>Devices</a>
+    </nav>
+    <div class="sidebar__footer">
+      <span class="pulse"></span>
+      Local repository online
+    </div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div>
+        <span class="eyebrow">Operations Center</span>
+        <strong>Infrastructure overview</strong>
+      </div>
+      <button type="button" (click)="store.reset()" [disabled]="store.loading()">Reset demo data</button>
+    </header>
+    <section class="content"><router-outlet /></section>
+  </main>
+</div>

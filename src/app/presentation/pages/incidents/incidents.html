@@ -1,0 +1,21 @@
+<div class="page-heading"><div><span class="eyebrow">Incident workflow</span><h1>Hardware incidents</h1><p>Investigate, acknowledge and resolve operational events.</p></div><span class="result-count">{{ store.filteredIncidents().length }} results</span></div>
+<section class="incident-metrics">
+  <button type="button" [class.active]="filterForm.controls.status.value === 'all'" (click)="filterByStatus('all')"><span>Total incidents</span><strong>{{ store.metrics().totalIncidents }}</strong><small>All recorded incidents</small></button>
+  <button type="button" class="open" [class.active]="filterForm.controls.status.value === 'open'" (click)="filterByStatus('open')"><span>Open</span><strong>{{ store.metrics().openIncidents }}</strong><small>Requires attention</small></button>
+  <button type="button" class="acknowledged" [class.active]="filterForm.controls.status.value === 'acknowledged'" (click)="filterByStatus('acknowledged')"><span>Acknowledged</span><strong>{{ store.metrics().acknowledgedIncidents }}</strong><small>Currently investigated</small></button>
+  <button type="button" class="resolved" [class.active]="filterForm.controls.status.value === 'resolved'" (click)="filterByStatus('resolved')"><span>Resolved</span><strong>{{ store.metrics().resolvedIncidents }}</strong><small>Completed incidents</small></button>
+</section>
+<form class="filters" [formGroup]="filterForm">
+  <label class="search"><span>Search</span><input formControlName="query" placeholder="Incident, device or site" /></label>
+  <label><span>Severity</span><select formControlName="severity"><option value="all">All severities</option><option value="critical">Critical</option><option value="warning">Warning</option><option value="info">Info</option></select></label>
+  <label><span>Status</span><select formControlName="status"><option value="all">All statuses</option><option value="open">Open</option><option value="acknowledged">Acknowledged</option><option value="resolved">Resolved</option></select></label>
+  <label><span>Device type</span><select formControlName="deviceType"><option value="all">All devices</option>@for (type of deviceTypes; track type) { <option [value]="type">{{ type }}</option> }</select></label>
+  <button type="button" (click)="clearFilters()">Clear</button>
+</form>
+<section class="table-card">
+  <div class="table-scroll"><table><thead><tr><th>Incident</th><th>Device</th><th>Severity</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead><tbody>
+    @for (incident of store.filteredIncidents(); track incident.id) {
+      <tr><td><a class="incident-link" [routerLink]="['/incidents', incident.id]"><strong>{{ incident.title }}</strong></a><small>{{ incident.description }}</small></td><td><a class="device-link" [routerLink]="['/devices', incident.deviceId]"><strong>{{ incident.deviceName }}</strong></a><small>{{ incident.siteName }}@if(incident.componentName){ · {{ incident.componentName }}}</small></td><td><app-status-badge [value]="incident.severity" [label]="incident.severity" /></td><td><app-status-badge [value]="incident.status" [label]="incident.status" /></td><td><time>{{ incident.createdAt | date:'MMM d, y' }}</time><small>{{ incident.createdAt | date:'HH:mm' }}</small></td><td><div class="actions"><a class="details" [routerLink]="['/incidents', incident.id]">Details</a>@if(incident.status === 'open'){<button type="button" (click)="store.acknowledge(incident.id)">Acknowledge</button>}@if(incident.status !== 'resolved'){<button class="primary" type="button" (click)="store.resolve(incident.id)">Resolve</button>}@else{<button type="button" (click)="store.reopen(incident.id)">Reopen</button>}</div></td></tr>
+    } @empty { <tr><td colspan="6" class="empty">No incidents match the current filters.</td></tr> }
+  </tbody></table></div>
+</section>

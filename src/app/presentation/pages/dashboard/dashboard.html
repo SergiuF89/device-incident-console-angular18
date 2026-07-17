@@ -1,0 +1,23 @@
+<div class="page-heading"><div><span class="eyebrow">Live status</span><h1>Device operations dashboard</h1><p>Prioritize hardware risks across critical infrastructure sites.</p></div><a routerLink="/incidents">Review all incidents</a></div>
+@if (store.loading()) { <div class="loading">Loading operational data…</div> } @else {
+  <section class="dashboard-grid">
+    <article class="panel incidents-panel">
+      <div class="panel__header"><div><span class="eyebrow">Latest alerts</span><h2>Recent incidents</h2></div><span>{{ store.metrics().openIncidents }} open</span></div>
+      <div class="incident-list">
+        @for (incident of store.incidentViews().slice(0, 6); track incident.id) {
+          <a class="incident-row" [routerLink]="['/incidents', incident.id]">
+            <div><app-status-badge [value]="incident.severity" [label]="incident.severity" /><strong>{{ incident.title }}</strong><small>{{ incident.deviceName }} · {{ incident.siteName }}</small></div>
+            <div class="incident-row__meta"><app-status-badge [value]="incident.status" [label]="incident.status" /><time>{{ incident.createdAt | date:'MMM d, HH:mm' }}</time></div>
+          </a>
+        }
+      </div>
+    </article>
+    <article class="panel overview-panel">
+      <div class="panel__header"><div><span class="eyebrow">Active incidents</span><h2>Severity overview</h2></div></div>
+      <div class="severity"><div class="severity__ring"><strong>{{ store.severityDistribution().critical + store.severityDistribution().warning + store.severityDistribution().info }}</strong><span>active</span></div>
+        <div class="severity__legend"><p><i class="critical-dot"></i>Critical <strong>{{ store.severityDistribution().critical }}</strong></p><p><i class="warning-dot"></i>Warning <strong>{{ store.severityDistribution().warning }}</strong></p><p><i class="info-dot"></i>Info <strong>{{ store.severityDistribution().info }}</strong></p></div>
+      </div>
+      <div class="summary"><div><span>Open</span><strong>{{ store.metrics().openIncidents }}</strong></div><div><span>Acknowledged</span><strong>{{ store.metrics().acknowledgedIncidents }}</strong></div></div>
+    </article>
+  </section>
+}

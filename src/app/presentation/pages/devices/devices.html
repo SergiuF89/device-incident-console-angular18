@@ -1,0 +1,23 @@
+<div class="page-heading"><div><span class="eyebrow">Asset inventory</span><h1>Monitored devices</h1><p>Inspect device health, components and active incidents.</p></div><span class="result-count">{{ devices().length }} results</span></div>
+<section class="device-metrics">
+  <a routerLink="/devices" [class.active]="activeHealth() === 'all'"><span>Total devices</span><strong>{{ store.metrics().totalDevices }}</strong><small>All monitored devices</small></a>
+  <a routerLink="/devices" [queryParams]="{ health: 'healthy' }" [class.active]="activeHealth() === 'healthy'"><span>Healthy</span><strong>{{ store.metrics().healthyDevices }}</strong><small>Operating normally</small></a>
+  <a class="warning" routerLink="/devices" [queryParams]="{ health: 'warning' }" [class.active]="activeHealth() === 'warning'"><span>Warning</span><strong>{{ store.metrics().warningDevices }}</strong><small>Needs attention</small></a>
+  <a class="critical" routerLink="/devices" [queryParams]="{ health: 'critical' }" [class.active]="activeHealth() === 'critical'"><span>Critical</span><strong>{{ store.metrics().criticalDevices }}</strong><small>Immediate action</small></a>
+  <a class="offline" routerLink="/devices" [queryParams]="{ health: 'offline' }" [class.active]="activeHealth() === 'offline'"><span>Offline</span><strong>{{ store.metrics().offlineDevices }}</strong><small>Communication lost</small></a>
+</section>
+<section class="table-card">
+  <div class="table-scroll"><table><thead><tr><th>Device</th><th>Type</th><th>Site</th><th>Health</th><th>Active incidents</th><th>Last communication</th><th>Actions</th></tr></thead><tbody>
+    @for (device of devices(); track device.id) {
+      <tr>
+        <td><a class="device-link" [routerLink]="['/devices', device.id]"><strong>{{ device.name }}</strong></a><small>{{ device.serialNumber }}</small></td>
+        <td><strong>{{ device.type }}</strong><small>{{ device.components.length }} components</small></td>
+        <td>{{ device.siteName }}</td>
+        <td><app-status-badge [value]="device.calculatedHealth" [label]="device.calculatedHealth" /></td>
+        <td><strong>{{ device.activeIncidentCount }}</strong></td>
+        <td><time>{{ device.lastCommunicationAt | date:'MMM d, y' }}</time><small>{{ device.lastCommunicationAt | date:'HH:mm' }}</small></td>
+        <td><a class="details" [routerLink]="['/devices', device.id]">View details</a></td>
+      </tr>
+    } @empty { <tr><td colspan="7" class="empty">No devices match the selected health status.</td></tr> }
+  </tbody></table></div>
+</section>

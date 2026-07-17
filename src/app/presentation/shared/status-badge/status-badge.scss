@@ -1,0 +1,6 @@
+.badge { display:inline-flex; align-items:center; padding:.32rem .58rem; border-radius:999px; font-size:.72rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; white-space:nowrap; background:#e8edf3; color:#425466; }
+.badge--critical,.badge--open { background:#fee2e2; color:#b42318; }
+.badge--warning,.badge--acknowledged { background:#fff4cc; color:#8a5d00; }
+.badge--healthy,.badge--normal,.badge--resolved { background:#dcfce7; color:#16794a; }
+.badge--offline { background:#e5e7eb; color:#4b5563; }
+.badge--info { background:#dbeafe; color:#1d4ed8; }

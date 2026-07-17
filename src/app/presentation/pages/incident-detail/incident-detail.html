@@ -1,0 +1,11 @@
+<a class="back" routerLink="/incidents">← Back to incidents</a>
+@if (incident(); as incident) {
+  <div class="page-heading"><div><span class="eyebrow">Incident details</span><h1>{{ incident.title }}</h1><p>{{ incident.description }}</p></div><div class="badges"><app-status-badge [value]="incident.severity" [label]="incident.severity" /><app-status-badge [value]="incident.status" [label]="incident.status" /></div></div>
+  <section class="detail-grid">
+    <article class="panel"><h2>Incident information</h2><dl><div><dt>Incident ID</dt><dd>{{ incident.id }}</dd></div><div><dt>Created</dt><dd>{{ incident.createdAt | date:'medium' }}</dd></div><div><dt>Acknowledged</dt><dd>{{ incident.acknowledgedAt ? (incident.acknowledgedAt | date:'medium') : 'Not yet' }}</dd></div><div><dt>Resolved</dt><dd>{{ incident.resolvedAt ? (incident.resolvedAt | date:'medium') : 'Not yet' }}</dd></div></dl></article>
+    <article class="panel"><h2>Affected asset</h2><dl><div><dt>Device</dt><dd><a [routerLink]="['/devices', incident.deviceId]">{{ incident.deviceName }}</a></dd></div><div><dt>Device type</dt><dd>{{ incident.deviceType }}</dd></div><div><dt>Site</dt><dd>{{ incident.siteName }}</dd></div><div><dt>Component</dt><dd>{{ incident.componentName || 'Whole device' }}</dd></div></dl></article>
+  </section>
+  <div class="workflow">@if (incident.status === 'open') { <button type="button" (click)="store.acknowledge(incident.id)">Acknowledge</button> } @if (incident.status !== 'resolved') { <button class="primary" type="button" (click)="store.resolve(incident.id)">Resolve incident</button> } @else { <button type="button" (click)="store.reopen(incident.id)">Reopen incident</button> }</div>
+} @else {
+  <div class="not-found"><h1>Incident not found</h1><p>The requested incident does not exist.</p><a routerLink="/incidents">Return to incidents</a></div>
+}
